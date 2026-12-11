@@ -2,7 +2,7 @@
    PRODUCT CARD — Liquid Glass Card with 3D Tilt & Quick View
    ========================================================================== */
 
-import { useRef, useEffect, useState, MouseEvent } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import styles from './ProductCard.module.css';
 
 export interface Product {
@@ -31,17 +31,17 @@ export function ProductCard({ product, index = 0, onQuickView }: ProductCardProp
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<Animation | null>(null);
 
-  // 3D Tilt Effect using WAAPI
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  // 3D Tilt Effect using WAAPI (supports both mouse and touch)
+  const handlePointerMove = (clientX: number, clientY: number) => {
     if (!cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    const deltaX = (e.clientX - centerX) / (rect.width / 2);
-    const deltaY = (e.clientY - centerY) / (rect.height / 2);
+    const deltaX = (clientX - centerX) / (rect.width / 2);
+    const deltaY = (clientY - centerY) / (rect.height / 2);
 
     // Clamp values for subtle effect
     const maxTilt = 8; // degrees
@@ -52,7 +52,7 @@ export function ProductCard({ product, index = 0, onQuickView }: ProductCardProp
 
     // Use WAAPI for smooth 60fps animation
     if (animationRef.current) {
-      cardRef.current.getAnimations().forEach(a => a.cancel());
+      animationRef.current.cancel();
     }
 
     animationRef.current = cardRef.current.animate(
@@ -65,7 +65,17 @@ export function ProductCard({ product, index = 0, onQuickView }: ProductCardProp
         easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
         fill: 'forwards',
       }
-    ).id;
+    );
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    handlePointerMove(e.clientX, e.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches[0]) {
+      handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
   };
 
   const handleMouseLeave = () => {
@@ -98,14 +108,21 @@ export function ProductCard({ product, index = 0, onQuickView }: ProductCardProp
     }
   };
 
+  const handleMouseLeaveCombined = () => {
+    setIsHovered(false);
+    handleMouseLeave();
+  };
+
   return (
     <article
       ref={cardRef}
       className={`${styles.card} ${isHovered ? styles.cardHovered : ''}`}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={handleMouseLeaveCombined}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onTouchStart={() => setIsHovered(true)}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleMouseLeaveCombined}
       style={{
         animationDelay: `${index * 80}ms`,
         '--tilt-x': `${tilt.x}deg`,

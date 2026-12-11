@@ -23,6 +23,7 @@ export function CategoryFilter({
   const [indicatorStyle, setIndicatorStyle] = useState<React.CSSProperties>({});
   const buttonsRef = useRef<Map<string, HTMLButtonElement>>(new Map());
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonGroupRef = useRef<HTMLDivElement>(null);
 
   // Update indicator position
   const updateIndicator = useCallback((category: string) => {
@@ -43,11 +44,11 @@ export function CategoryFilter({
   // Initial setup and updates
   useEffect(() => {
     updateIndicator(activeCategory);
-  }, [activeCategory, updateIndicator, categories.join(',')]);
+  }, [activeCategory, updateIndicator]);
 
-  // Handle scroll to keep indicator aligned if container scrolls
+  // Handle scroll to keep indicator aligned if buttonGroup scrolls (mobile)
   useEffect(() => {
-    const container = scrollContainer || containerRef.current?.closest('[data-filter-scroll]');
+    const container = scrollContainer || buttonGroupRef.current;
     if (!container) return;
 
     const handleScroll = () => updateIndicator(activeCategory);
@@ -72,7 +73,7 @@ export function CategoryFilter({
       <div className={styles.indicator} style={indicatorStyle} aria-hidden="true" />
 
       {/* Filter Buttons */}
-      <div className={styles.buttonGroup} role="listbox" aria-activedescendant={activeCategory}>
+      <div ref={buttonGroupRef} className={styles.buttonGroup} role="listbox" aria-activedescendant={activeCategory}>
         {categories.map((category) => (
           <button
             key={category}

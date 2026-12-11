@@ -13,10 +13,10 @@ const {
   title,
   description = 'Tienda ficticia de productos de hacking y cybersecurity — Herramientas reales, experiencia iOS 26 Liquid Glass',
   canonical,
-  ogImage = '/images/og-default.jpg',
+  ogImage = '/images/og-default.svg',
 } = Astro.props;
 
-const siteUrl = 'https://hacking-products-demo.vercel.app';
+const siteUrl = 'https://julz-hacking-store.vercel.app';
 const pageUrl = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
 const pageTitle = `${title} | Hacking Gear`;
 
@@ -48,7 +48,6 @@ const categories = ['Todos', 'Hardware', 'Software'];
     <meta name="description" content={description} />
 
     <link rel="canonical" href={pageUrl} />
-    <link rel="alternate" type="application/rss+xml" title="Hacking Gear" href="/rss.xml" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -74,7 +73,7 @@ const categories = ['Todos', 'Hardware', 'Software'];
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- View Transitions -->
@@ -194,7 +193,7 @@ const categories = ['Todos', 'Hardware', 'Software'];
             <h4>Categorías</h4>
             <ul role="list">
               {categories.map(c => (
-                <li><a href={`#categoria-${c.toLowerCase()}`} data-view-transition>{c}</a></li>
+                <li><a href="#categorias" data-view-transition>{c}</a></li>
               ))}
             </ul>
           </nav>
@@ -292,6 +291,15 @@ const categories = ['Todos', 'Hardware', 'Software'];
           menuToggle?.setAttribute('aria-expanded', 'false');
           document.body.style.overflow = '';
         });
+      });
+
+      // Close mobile menu on click outside (overlay background)
+      mobileOverlay?.addEventListener('click', (e) => {
+        if (e.target === mobileOverlay) {
+          mobileOverlay.hidden = true;
+          menuToggle?.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
       });
 
       // Cart toggle (placeholder)

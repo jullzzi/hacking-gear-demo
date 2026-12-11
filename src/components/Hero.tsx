@@ -13,22 +13,53 @@ interface HeroProps {
   scrollIndicator?: boolean;
 }
 
-const defaultProps = {
-  title: 'Hacking Gear',
-  subtitle: 'Herramientas reales. Experiencia ficticia.',
-  description: 'Explora una selección curada de hardware y software de cybersecurity. Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 y más. Una tienda de demostración con estética iOS 26 Liquid Glass.',
-  primaryCTA: { label: 'Ver Productos', href: '#productos' },
-  secondaryCTA: { label: 'Saber más', href: '#acerca' },
-  scrollIndicator: true,
-};
+// Preview product icons (SVGs for consistent rendering)
+const previewProducts = [
+  { name: 'Flipper Zero', slug: 'flipper-zero', color: '#FF6B35', icon: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+      <path d="M12 6v6l4 2"/>
+    </svg>
+  )},
+  { name: 'WiFi Pineapple', slug: 'wifi-pineapple', color: '#00D4AA', icon: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+  )},
+  { name: 'HackRF One', slug: 'hackrf-one', color: '#6366F1', icon: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+      <path d="M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+    </svg>
+  )},
+  { name: 'Proxmark3', slug: 'proxmark3-rdv4', color: '#F59E0B', icon: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="M6 8h12M6 12h8M6 16h4"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  )},
+  { name: 'USB Rubber Ducky', slug: 'usb-rubber-ducky', color: '#EF4444', icon: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+    </svg>
+  )},
+  { name: 'LAN Turtle', slug: 'lan-turtle', color: '#10B981', icon: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <path d="M12 22V12M12 12l-4-4M12 12l4-4"/>
+    </svg>
+  )},
+];
 
 export function Hero({
-  title = defaultProps.title,
-  subtitle = defaultProps.subtitle,
-  description = defaultProps.description,
-  primaryCTA = defaultProps.primaryCTA,
-  secondaryCTA = defaultProps.secondaryCTA,
-  scrollIndicator = defaultProps.scrollIndicator,
+  title = 'Hacking Gear',
+  subtitle = 'Herramientas reales. Experiencia ficticia.',
+  description = 'Explora una selección curada de hardware y software de cybersecurity. Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 y más. Una tienda de demostración con estética iOS 26 Liquid Glass.',
+  primaryCTA = { label: 'Ver Productos', href: '#productos' },
+  secondaryCTA = { label: 'Saber más', href: '#acerca' },
+  scrollIndicator = true,
 }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" id="inicio">
@@ -105,17 +136,10 @@ export function Hero({
       {/* Product Preview Cards */}
       <div className={styles.preview} aria-label="Vista previa de productos">
         <div className={styles.previewTrack}>
-          {[
-            { name: 'Flipper Zero', icon: '🐬', color: '#FF6B35' },
-            { name: 'WiFi Pineapple', icon: '🍍', color: '#00D4AA' },
-            { name: 'HackRF One', icon: '📡', color: '#6366F1' },
-            { name: 'Proxmark3', icon: '🔑', color: '#F59E0B' },
-            { name: 'USB Rubber Ducky', icon: '🦆', color: '#EF4444' },
-            { name: 'LAN Turtle', icon: '🐢', color: '#10B981' },
-          ].map((item, i) => (
-            <a key={item.name} href={`/product/${item.name.toLowerCase().replace(/\s+/g, '-')}`} className={styles.previewCard} data-view-transition style={{ animationDelay: `${600 + i * 80}ms` }} data-animate="scale-in">
+          {previewProducts.map((item, i) => (
+            <a key={item.name} href={`/product/${item.slug}`} className={styles.previewCard} data-view-transition style={{ animationDelay: `${600 + i * 80}ms` }} data-animate="scale-in">
               <div className={styles.previewIcon} style={{ background: item.color }}>
-                <span aria-hidden="true">{item.icon}</span>
+                {item.icon}
               </div>
               <span className={styles.previewName}>{item.name}</span>
             </a>
