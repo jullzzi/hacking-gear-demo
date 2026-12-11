@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HERO SECTION — Liquid Glass Hero with Scroll-Driven Animations
+   HERO SECTION — Apple/Classic Hero with Scroll-Driven Animations
    ========================================================================== */
 
 import styles from './Hero.module.css';
@@ -12,6 +12,15 @@ interface HeroProps {
   secondaryCTA?: { label: string; href: string };
   scrollIndicator?: boolean;
 }
+
+const defaultProps = {
+  title: 'Hacking Gear',
+  subtitle: 'Herramientas reales. Experiencia ficticia.',
+  description: 'Explora una selección curada de hardware y software de cybersecurity. Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 y más. Una tienda de demostración con estética iOS 26 Liquid Glass.',
+  primaryCTA: { label: 'Ver Productos', href: '#productos' },
+  secondaryCTA: { label: 'Saber más', href: '#acerca' },
+  scrollIndicator: true,
+};
 
 // Preview product icons (SVGs for consistent rendering)
 const previewProducts = [
@@ -54,12 +63,12 @@ const previewProducts = [
 ];
 
 export function Hero({
-  title = 'Hacking Gear',
-  subtitle = 'Herramientas reales. Experiencia ficticia.',
-  description = 'Explora una selección curada de hardware y software de cybersecurity. Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 y más. Una tienda de demostración con estética iOS 26 Liquid Glass.',
-  primaryCTA = { label: 'Ver Productos', href: '#productos' },
-  secondaryCTA = { label: 'Saber más', href: '#acerca' },
-  scrollIndicator = true,
+  title = defaultProps.title,
+  subtitle = defaultProps.subtitle,
+  description = defaultProps.description,
+  primaryCTA = defaultProps.primaryCTA,
+  secondaryCTA = defaultProps.secondaryCTA,
+  scrollIndicator = defaultProps.scrollIndicator,
 }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" id="inicio">

@@ -28,7 +28,7 @@ export function CategoryFilter({
   // Update indicator position
   const updateIndicator = useCallback((category: string) => {
     const button = buttonsRef.current.get(category);
-    const container = containerRef.current;
+    const container = buttonGroupRef.current;
     if (!button || !container) return;
 
     const containerRect = container.getBoundingClientRect();
@@ -46,7 +46,7 @@ export function CategoryFilter({
     updateIndicator(activeCategory);
   }, [activeCategory, updateIndicator]);
 
-  // Handle scroll to keep indicator aligned if buttonGroup scrolls (mobile)
+  // Handle scroll to keep indicator aligned if buttonGroup scrolls
   useEffect(() => {
     const container = scrollContainer || buttonGroupRef.current;
     if (!container) return;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NAV COMPONENT — Liquid Glass Navigation
+   NAV COMPONENT — Apple/Classic Navigation
    ========================================================================== */
 
 import styles from './Nav.module.css';

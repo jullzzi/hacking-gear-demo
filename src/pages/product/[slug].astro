@@ -268,7 +268,7 @@ const relatedProducts = getRelatedProducts(product.slug, product.category);
     border-radius: var(--radius-2xl);
     overflow: hidden;
     background: var(--color-bg-tertiary);
-    box-shadow: var(--color-shadow-lg);
+    box-shadow: var(--shadow-level-3);
   }
 
   .main-image img {
@@ -485,13 +485,13 @@ const relatedProducts = getRelatedProducts(product.slug, product.category);
     color: var(--color-white);
     background: var(--color-accent);
     border: none;
-    box-shadow: var(--color-shadow-md), var(--color-shadow-glow);
+    box-shadow: var(--shadow-level-2), var(--shadow-glow);
     cursor: pointer;
   }
 
   .btn-primary:not(:disabled):hover {
     background: var(--color-accent-hover);
-    box-shadow: var(--color-shadow-lg), var(--color-shadow-glow);
+    box-shadow: var(--shadow-level-3), var(--shadow-glow);
     transform: translateY(-2px);
   }
 
@@ -676,7 +676,7 @@ const relatedProducts = getRelatedProducts(product.slug, product.category);
 
   .related-card:hover {
     transform: translateY(-8px);
-    box-shadow: var(--color-shadow-xl);
+    box-shadow: var(--shadow-level-4);
     border-color: var(--color-border-glass-strong);
     background: var(--color-bg-glass-strong);
   }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PRODUCT CARD — Liquid Glass Card with 3D Tilt & Quick View
+   PRODUCT CARD — Apple/Classic Card with 3D Tilt & Quick View
    ========================================================================== */
 
 import { useRef, useEffect, useState } from 'react';
@@ -95,6 +95,11 @@ export function ProductCard({ product, index = 0, onQuickView }: ProductCardProp
     }
   };
 
+  const handleMouseLeaveCombined = () => {
+    setIsHovered(false);
+    handleMouseLeave();
+  };
+
   const handleQuickView = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -106,11 +111,6 @@ export function ProductCard({ product, index = 0, onQuickView }: ProductCardProp
       e.preventDefault();
       onQuickView?.(product);
     }
-  };
-
-  const handleMouseLeaveCombined = () => {
-    setIsHovered(false);
-    handleMouseLeave();
   };
 
   return (

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PRODUCT CARD MODULE — Liquid Glass Card with 3D Tilt
+   PRODUCT CARD MODULE — Apple/Classic Card with 3D Tilt
    ========================================================================== */
 
 @import '../styles/tokens.css';
@@ -12,17 +12,17 @@
   backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
   -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
   border: 1px solid var(--color-border-glass);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--color-shadow-glass);
+  box-shadow: var(--shadow-glass);
   transition: all var(--duration-normal) var(--ease-out-expo);
   will-change: transform, box-shadow;
   contain: layout style paint;
 }
 
 .card:hover {
-  transform: translateY(-12px) scale(1.01);
-  box-shadow: var(--color-shadow-xl), var(--color-shadow-glow);
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: var(--shadow-level-4), var(--shadow-glow);
   border-color: var(--color-border-glass-strong);
   background: var(--color-bg-glass-strong);
 }
@@ -32,10 +32,42 @@
   outline-offset: 2px;
 }
 
-/* Reduced motion fallback */
-@media (prefers-reduced-motion: reduce) {
+/* Touch devices: replace hover with active states */
+@media (hover: none) and (pointer: coarse) {
   .card:hover {
-    transform: translateY(-4px);
+    transform: none;
+    box-shadow: var(--shadow-glass);
+    border-color: var(--color-border-glass);
+    background: var(--color-bg-glass);
+  }
+
+  .card:active {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-level-1);
+  }
+
+  .imageOverlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .quickViewBtn {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .image:hover { transform: none; }
+  .addToCart:hover { transform: none; }
+  .addToCart:active { transform: scale(0.95); }
+}
+
+/* Fine pointer (mouse): hover effects */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: var(--shadow-level-4), var(--shadow-glow);
+    border-color: var(--color-border-glass-strong);
+    background: var(--color-bg-glass-strong);
   }
 }
 
@@ -62,7 +94,7 @@
 }
 
 .card:hover .image {
-  transform: scale(1.08);
+  transform: scale(1.05);
   filter: brightness(0.9) saturate(1.1);
 }
 
@@ -95,7 +127,7 @@
   background: var(--color-accent);
   border: none;
   border-radius: var(--radius-xl);
-  box-shadow: var(--color-shadow-lg), var(--color-shadow-glow);
+  box-shadow: var(--shadow-level-3), var(--shadow-glow);
   cursor: pointer;
   transform: translateY(20px) scale(0.9);
   opacity: 0;
@@ -111,7 +143,7 @@
 .quickViewBtn:hover {
   background: var(--color-accent-hover);
   transform: translateY(-2px) scale(1.02);
-  box-shadow: var(--color-shadow-xl), var(--color-shadow-glow);
+  box-shadow: var(--shadow-level-4), var(--shadow-glow);
 }
 
 .quickViewBtn:focus-visible {
@@ -144,7 +176,7 @@
 .badgeAccent {
   color: var(--color-white);
   background: var(--color-accent);
-  box-shadow: var(--color-shadow-md);
+  box-shadow: var(--shadow-level-2);
 }
 
 .badgeSuccess {
@@ -341,85 +373,10 @@
   height: 20px;
 }
 
-/* --- Scroll-Driven Entrance Animation --- */
-@supports (animation-timeline: view()) {
-  .card {
-    animation: fadeInUp var(--duration-slow) var(--ease-out-expo) forwards;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
-  }
-}
-
-/* Fallback animation */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Reduced Motion --- */
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .image,
-  .imageOverlay,
-  .quickViewBtn,
-  .addToCart {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-  }
-
-  .card:hover .image { transform: scale(1.02); }
-  .card:hover .imageOverlay { opacity: 1; }
-  .card:hover .quickViewBtn { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-/* --- Touch/Mobile Optimizations --- */
-/* Touch devices: replace hover with active states */
-@media (hover: none) and (pointer: coarse) {
-  .card:hover {
-    transform: none;
-    box-shadow: var(--color-shadow-glass);
-    border-color: var(--color-border-glass);
-    background: var(--color-bg-glass);
-  }
-
-  .card:active {
-    transform: scale(0.98);
-    box-shadow: var(--color-shadow-sm);
-  }
-
-  .imageOverlay {
-    opacity: 1;
-    background: rgba(0, 0, 0, 0.3);
-  }
-
-  .quickViewBtn {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-
-  .image:hover { transform: none; }
-  .addToCart:hover { transform: none; }
-  .addToCart:active { transform: scale(0.95); }
-}
-
-/* Fine pointer (mouse): hover effects */
-@media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    transform: translateY(-12px) scale(1.01);
-    box-shadow: var(--color-shadow-xl), var(--color-shadow-glow);
-    border-color: var(--color-border-glass-strong);
-    background: var(--color-bg-glass-strong);
-  }
-}
-
-/* Mobile-specific adjustments */
+/* --- Mobile-specific adjustments --- */
 @media (max-width: 480px) {
   .card {
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
   }
 
   .content {
@@ -465,10 +422,45 @@
 /* Tablet adjustments */
 @media (min-width: 481px) and (max-width: 1023px) {
   .card {
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-xl);
   }
 
   .content {
     padding: var(--space-5);
   }
+}
+
+/* --- Scroll-Driven Entrance Animation --- */
+@supports (animation-timeline: view()) {
+  .card {
+    animation: fadeInUp var(--duration-slow) var(--ease-out-expo) forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+/* Fallback animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image,
+  .imageOverlay,
+  .quickViewBtn,
+  .addToCart {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .image { transform: scale(1.02); }
+  .card:hover .imageOverlay { opacity: 1; }
+  .card:hover .quickViewBtn { transform: translateY(0) scale(1); opacity: 1; }
 }

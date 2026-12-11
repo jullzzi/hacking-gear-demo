@@ -38,7 +38,7 @@
   -webkit-backdrop-filter: var(--glass-saturation-strong) var(--glass-blur-xl);
   border: 1px solid var(--color-border-glass-strong);
   border-radius: var(--radius-3xl);
-  box-shadow: var(--color-shadow-xl), var(--color-shadow-glow);
+  box-shadow: var(--shadow-level-4), var(--shadow-glow);
   display: flex;
   flex-direction: column;
   outline: none;
@@ -72,7 +72,6 @@
 
 .closeBtn:hover {
   color: var(--color-error);
-  background: var(--color-error);
   background: rgba(255, 59, 48, 0.15);
   border-color: var(--color-error);
   transform: scale(1.1) rotate(90deg);
@@ -303,13 +302,13 @@
   color: var(--color-white);
   background: var(--color-accent);
   border: none;
-  box-shadow: var(--color-shadow-md), var(--color-shadow-glow);
+  box-shadow: var(--shadow-level-2), var(--shadow-glow);
   cursor: pointer;
 }
 
 .btnPrimary:hover:not(:disabled) {
   background: var(--color-accent-hover);
-  box-shadow: var(--color-shadow-lg), var(--color-shadow-glow);
+  box-shadow: var(--shadow-level-3), var(--shadow-glow);
   transform: translateY(-2px);
 }
 

@@ -38,6 +38,10 @@
   cursor: pointer;
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-out);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .button:hover {
@@ -64,37 +68,12 @@
   z-index: 1;
   background: var(--color-accent);
   border-radius: var(--radius-lg);
-  box-shadow: var(--color-shadow-md), var(--color-shadow-glow);
+  box-shadow: var(--shadow-level-2), var(--shadow-glow);
   transition: transform var(--duration-normal) var(--ease-out-expo),
               width var(--duration-normal) var(--ease-out-expo),
               opacity var(--duration-fast) var(--ease-out);
   will-change: transform, width;
   opacity: 0;
-}
-
-/* Scroll-driven indicator sync (for horizontal scroll containers) */
-@supports (animation-timeline: scroll()) {
-  .filter[data-filter-scroll] .indicator {
-    animation: indicatorSync linear forwards;
-    animation-timeline: scroll(self);
-  }
-}
-
-@keyframes indicatorSync {
-  from { transform: translateX(0); }
-  to { transform: translateX(0); } /* JS handles actual position */
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .button,
-  .indicator {
-    transition: none !important;
-  }
-
-  .indicator {
-    opacity: 1 !important;
-  }
 }
 
 /* Responsive adjustments */
@@ -168,10 +147,14 @@
   }
 }
 
-/* Reduced motion */
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .button,
   .indicator {
     transition: none !important;
+  }
+
+  .indicator {
+    opacity: 1 !important;
   }
 }

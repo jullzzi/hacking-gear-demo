@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NAV MODULE — Liquid Glass Navigation Styles
+   NAV MODULE — Apple/Classic Navigation Styles
    ========================================================================== */
 
 @import '../styles/tokens.css';
@@ -23,7 +23,7 @@
 }
 
 .nav--scrolled {
-  box-shadow: var(--color-shadow-glass);
+  box-shadow: var(--shadow-glass);
   background: var(--color-bg-glass-strong);
   border-bottom-color: var(--color-border-glass-strong);
 }
