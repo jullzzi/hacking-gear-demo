@@ -1,7 +1,7 @@
 {
-  "name": "--typescript",
+  "name": "hacking-gear-demo",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -9,7 +9,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "qa:build": "npm run build && npx tsc --noEmit",
+    "qa:lighthouse": "npx lighthouse-ci autorun",
+    "qa:screenshot": "node scripts/screenshot.mjs",
+    "qa:screenshot:mobile": "node scripts/screenshot.mjs --mobile --full",
+    "qa:screenshot:all": "npm run qa:screenshot && npm run qa:screenshot:mobile"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -18,5 +23,11 @@
     "astro": "^7.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.13.0",
+    "http-server": "^14.1.1",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.66.0"
   }
 }

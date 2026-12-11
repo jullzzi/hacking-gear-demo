@@ -79,3 +79,137 @@ Crear una landing page ficticia estilo tienda de productos de hacking/cybersecur
 
 ## Session Log
 *Sesiones completadas se registran aquí*
+
+---
+
+### SESSION SUMMARY — 2026-12-10 — Initial Build & Deploy Prep
+
+## Objetivo de la Sesión
+Crear una landing page ficticia de productos de hacking/cybersecurity con estética iOS 26 Liquid Glass, animaciones suaves 60fps, y prepararla para despliegue en Vercel via GitHub.
+
+## Lo Completado
+- [x] **Setup Astro 5 + React 18 + TypeScript strict** — Configuración completa con CSS Modules
+- [x] **Design System iOS 26 Liquid Glass** — Tokens CSS (colores, spacing, tipografía, glass/blur, shadows, easing)
+- [x] **Componentes React interactivos**:
+  - `Hero` — Scroll-driven parallax, floating glass elements, stagger entrance
+  - `ProductCard` — 3D tilt via WAAPI, glass overlay, quick view button
+  - `ProductGrid` — Responsive grid (1/2/3/4 cols), stagger animations, scroll-driven entrance
+  - `CategoryFilter` — Pill filters con sliding indicator animado
+  - `QuickViewModal` — WAAPI scale/fade, focus trap, keyboard nav, ESC to close
+  - `Nav` — Glass morphism, theme toggle, mobile menu, scroll progress indicator
+- [x] **Páginas Astro**:
+  - `index.astro` — Hero, filtros, grid de productos, sección "Acerca de"
+  - `product/[slug].astro` — 8 páginas de detalle con specs, schema.org, related products
+- [x] **Datos de 8 productos reales** — Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 RDV4, USB Rubber Ducky, LAN Turtle, Burp Suite Pro, Metasploit Pro
+- [x] **Accesibilidad completa** — WCAG 2.2 AA, focus-visible, ARIA, reduced-motion, dark mode nativo, semántica HTML5
+- [x] **Performance** — Static output, CSS Modules, zero-JS default, View Transitions API
+- [x] **Build exitoso** — 9 páginas estáticas generadas (1 home + 8 productos)
+- [x] **Git repo inicializado** — Commit convencional, listo para push
+
+## Decisiones Tomadas
+| Decisión | Contexto | Impacto |
+|----------|----------|---------|
+| Shared data file (`src/data/products.ts`) | DRY principle, type safety | Single source of truth, easy maintenance |
+| WAAPI for 3D tilt | 60fps, no layout thrash | Smooth hover effect, GPU accelerated |
+| Scroll-driven animations (CSS) | Progressive enhancement | Native performance, no JS main thread |
+| View Transitions API | SPA-like navigation | Smooth page transitions, accessible |
+| Schema.org markup | SEO, rich snippets | Better search visibility |
+
+## Problemas / Blockers
+- **GitHub Push**: Autenticación no configurada en entorno Termux — requiere credenciales manuales
+- **Vercel Deploy**: Necesita conexión a repo GitHub y configuración de proyecto
+
+## Próximos Pasos Inmediatos
+1. **Push a GitHub**: Ejecutar comandos de autenticación y push (ver instrucciones abajo)
+2. **Conectar Vercel**: Importar repo en Vercel, configurar build command `npm run build`, output `dist`
+3. **Verificar deploy**: Confirmar que todas las rutas funcionan, animaciones suaves en producción
+4. **Lighthouse audit**: Verificar Performance > 95, Accessibility > 95, Best Practices > 95
+
+## Contexto para Próxima Sesión (Copy-Paste al inicio)
+> "Estamos en hacking-products-page, proyecto Astro 5 + React iOS 26 Liquid Glass demo store. Build completado exitosamente (9 páginas estáticas). Git repo listo en local, pendiente push a github.com/jullzzi/hacking-gear-demo y deploy en Vercel. Productos: 8 herramientas reales de cybersecurity. Ver MEMORY.md para decisiones técnicas."
+
+---
+
+## Instrucciones para Push y Deploy
+
+### 1. Push a GitHub (ejecutar en terminal local)
+```bash
+cd /data/data/com.termux/files/home/hacking-products-page
+
+# Opción A: Si tienes GitHub CLI (gh) instalado y autenticado
+gh auth login
+git push -u origin master
+
+# Opción B: SSH (requiere clave SSH configurada en GitHub)
+git remote set-url origin git@github.com:jullzzi/hacking-gear-demo.git
+git push -u origin master
+
+# Opción C: HTTPS con token (crear token en GitHub Settings > Developer settings > Personal access tokens)
+git remote set-url origin https://TU_TOKEN@github.com/jullzzi/hacking-gear-demo.git
+git push -u origin master
+```
+
+### 2. Deploy en Vercel
+1. Ir a https://vercel.com/new
+2. Importar repositorio `jullzzi/hacking-gear-demo`
+3. Configuración:
+   - **Framework Preset**: Astro
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - **Install Command**: `npm install`
+4. Deploy — Vercel detectará automáticamente la configuración
+5. (Opcional) Configurar dominio personalizado
+
+### 3. Verificar en Producción
+- [ ] Home page carga con animaciones Hero
+- [ ] Navegación View Transitions funciona
+- [ ] Product cards: hover 3D tilt, quick view
+- [ ] Category filter: sliding indicator
+- [ ] Product detail pages: specs, schema.org, related
+- [ ] Theme toggle persiste en localStorage
+- [ ] Scroll progress indicator
+- [ ] Reduced motion respetado
+- [ ] Dark/Light mode correcto
+- [ ] Lighthouse > 95 en todas las categorías
+
+---
+
+## Tooling & Quality Assurance (Añadido 2026-12-10)
+
+### 1. Autocrítica Obligatoria (Skill `autocritica`)
+- **Ubicación**: `~/.config/opencode/skills/autocritica/`
+- **Uso**: Cargar skill → seguir checklist antes de cerrar tareas
+- **Plantilla**: Ver `autocritica.md` → sección "Plantilla de Reporte"
+
+### 2. Screenshots Automatizados
+- **Script**: `scripts/screenshot.mjs` (Playwright)
+- **CI**: GitHub Actions corre en cada PR
+- **Local**: `npm run qa:screenshot:all` (requiere Playwright instalado)
+- **Nota**: No funciona en Termux/Android — usar CI o máquina de desarrollo
+
+### 3. Lighthouse CI
+- **Workflow**: `.github/workflows/lighthouse-ci.yml`
+- **Config**: `lighthouserc.json` + `lighthouse-budget.json`
+- **Targets**: Perf ≥ 90, A11y ≥ 95, BP ≥ 90, SEO ≥ 90
+- **Budgets**: JS < 100KB gz, CSS < 50KB, Images < 200KB
+- **PR Comments**: Bot poste resumen automático
+
+### 4. Vercel Toolbar
+- **Activación**: Dashboard Vercel → Deployment → Toolbar
+- **Features**: Comentarios anclados, threads, mentions, compartir URL
+- **Integración**: Bidireccional con GitHub PR comments
+
+### Scripts QA (package.json)
+```json
+{
+  "qa:build": "npm run build && npx tsc --noEmit",
+  "qa:lighthouse": "npx lighthouse-ci autorun",
+  "qa:screenshot": "node scripts/screenshot.mjs",
+  "qa:screenshot:mobile": "node scripts/screenshot.mjs --mobile --full",
+  "qa:screenshot:all": "npm run qa:screenshot && npm run qa:screenshot:mobile"
+}
+```
+
+### Documentación
+- `TOOLING.md` — Guía completa de uso
+- `autocritica.md` — Framework de autocrítica
