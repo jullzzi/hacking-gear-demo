@@ -1,0 +1,21 @@
+{
+  "name": "Hacking Gear",
+  "short_name": "Hacking Gear",
+  "description": "Tienda ficticia de productos de hacking y cybersecurity — Demo iOS 26 Liquid Glass",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E0E10",
+  "theme_color": "#007AFF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "education", "developer"],
+  "lang": "es",
+  "dir": "ltr"
+}

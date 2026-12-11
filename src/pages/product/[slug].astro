@@ -1,0 +1,738 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { allProducts, getProductBySlug, getRelatedProducts } from '../../data/products.ts';
+import type { Product } from '../../components/ProductCard.tsx';
+
+// Get static paths for all products
+export async function getStaticPaths() {
+  return allProducts.map(product => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+
+if (!product) {
+  return Astro.redirect('/');
+}
+
+const canonical = `/product/${product.slug}`;
+const ogImage = product.image;
+const relatedProducts = getRelatedProducts(product.slug, product.category);
+---
+
+<Layout
+  title={`${product.name} — Hacking Gear`}
+  description={product.shortDescription}
+  canonical={canonical}
+  ogImage={ogImage}
+>
+  <article class="product-detail" itemscope itemtype="https://schema.org/Product">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><span aria-current="page">{product.name}</span></li>
+      </ol>
+    </nav>
+
+    <div class="product-grid">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="main-image" itemprop="image">
+          <img
+            src={product.image}
+            alt={product.imageAlt}
+            loading="eager"
+            decoding="async"
+            width="800"
+            height="600"
+          />
+        </div>
+
+        {product.badge && (
+          <div class="badge-wrapper">
+            <span class={`badge ${product.badgeColor ? `badge-${product.badgeColor}` : ''}`}>
+              {product.badge}
+            </span>
+          </div>
+        )}
+
+        <div class="gallery-meta">
+          <div class="rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <div class="stars" aria-label={`Valoración: ${product.rating} de 5 estrellas`}>
+              {[...Array(5)].map((_, i) => (
+                <svg key={i} viewBox="0 0 24 24" fill={i < Math.round(product.rating) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+              ))}
+            </div>
+            <span itemprop="ratingValue">{product.rating.toFixed(1)}</span>
+            <span itemprop="reviewCount" class="review-count">({product.reviewCount} reseñas)</span>
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+          </div>
+
+          <div class="category-tag">
+            <span>{product.category}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info & Purchase -->
+      <div class="product-info">
+        <h1 itemprop="name">{product.name}</h1>
+
+        <p class="description" itemprop="description">{product.shortDescription}</p>
+
+        <div class="price-block" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+          <div class="price-row">
+            <span class="current-price" itemprop="price" content={product.price.replace(/[^\d.,]/g, '').replace(',', '.')}>{product.price}</span>
+            {product.originalPrice && (
+              <span class="original-price">{product.originalPrice}</span>
+            )}
+          </div>
+          <meta itemprop="priceCurrency" content="EUR" />
+          <meta itemprop="availability" content="https://schema.org/InStock" />
+          <p class="price-disclaimer">Precio referencial — <strong>No hay carrito real</strong></p>
+        </div>
+
+        <div class="features-quick">
+          <h3>Características destacadas</h3>
+          <ul>
+            {product.features.map((feature, i) => (
+              <li key={i}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Añadir al carrito (Demo)
+          </button>
+          <a href="#specs" class="btn btn-secondary">
+            Ver especificaciones completas
+          </a>
+        </div>
+
+        <div class="meta-info">
+          <dl>
+            <dt>Categoría</dt>
+            <dd>{product.category}</dd>
+            <dt>Estado</dt>
+            <dd>Demo ficticia — No disponible</dd>
+            <dt>Garantía</dt>
+            <dd>N/A (Demo)</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs Section -->
+    <section class="specs-section" id="specs" aria-labelledby="specs-heading">
+      <div class="container">
+        <h2 id="specs-heading" class="section-title">Especificaciones Técnicas</h2>
+
+        {product.specs && (
+          <dl class="specs-grid">
+            {Object.entries(product.specs).map(([key, value]) => (
+              <div key={key} class="spec-item">
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </section>
+
+    <!-- Description Section -->
+    <section class="description-section" aria-labelledby="desc-heading">
+      <div class="container">
+        <h2 id="desc-heading" class="section-title">Descripción Detallada</h2>
+        <div class="description-content" set:html={product.description} />
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    {relatedProducts.length > 0 && (
+      <section class="related-section" aria-labelledby="related-heading">
+        <div class="container">
+          <h2 id="related-heading" class="section-title">Productos Relacionados</h2>
+          <div class="related-grid">
+            {relatedProducts.map(related => (
+              <a href={`/product/${related.slug}`} class="related-card" data-view-transition>
+                <img src={related.image} alt={related.imageAlt} loading="lazy" decoding="async" />
+                <div class="related-info">
+                  <span class="related-category">{related.category}</span>
+                  <h3>{related.name}</h3>
+                  <span class="related-price">{related.price}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+</Layout>
+
+<style>
+  .container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .container { padding: 0 var(--space-8); }
+  }
+
+  .product-detail {
+    padding: var(--space-12) 0 var(--space-20);
+  }
+
+  @media (min-width: 768px) {
+    .product-detail { padding: var(--space-16) 0 var(--space-24); }
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    margin-bottom: var(--space-8);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast);
+  }
+
+  .breadcrumb a:hover { color: var(--color-accent); }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-2);
+    color: var(--color-text-tertiary);
+  }
+
+  .breadcrumb li[aria-current="page"] {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 1024px) {
+    .product-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  /* Gallery */
+  .product-gallery {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .main-image {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    background: var(--color-bg-tertiary);
+    box-shadow: var(--color-shadow-lg);
+  }
+
+  .main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slower) var(--ease-out-expo);
+  }
+
+  .main-image:hover img { transform: scale(1.02); }
+
+  .badge-wrapper {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    border-radius: var(--radius-full);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-sm);
+  }
+
+  .badge-accent { color: var(--color-white); background: var(--color-accent); }
+  .badge-success { color: var(--color-white); background: var(--color-success); }
+  .badge-warning { color: var(--color-gray-900); background: var(--color-warning); }
+  .badge-info { color: var(--color-white); background: var(--color-info); }
+
+  .gallery-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .stars svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-warning);
+  }
+
+  .review-count {
+    font-size: var(--text-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .category-tag {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+    border-radius: var(--radius-full);
+  }
+
+  /* Product Info */
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .product-info h1 {
+    margin: 0;
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tighter);
+  }
+
+  @media (min-width: 768px) {
+    .product-info h1 { font-size: var(--text-4xl); }
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .price-block {
+    padding: var(--space-5);
+    background: var(--color-bg-glass);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    border: 1px solid var(--color-border-glass);
+    border-radius: var(--radius-2xl);
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .current-price {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  @media (min-width: 768px) {
+    .current-price { font-size: var(--text-4xl); }
+  }
+
+  .original-price {
+    font-size: var(--text-xl);
+    font-weight: 400;
+    color: var(--color-text-tertiary);
+    text-decoration: line-through;
+  }
+
+  .price-disclaimer {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .price-disclaimer strong { color: var(--color-warning); }
+
+  .features-quick {
+    padding: var(--space-5);
+    background: var(--color-bg-glass-subtle);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-sm);
+    border: 1px solid var(--color-border-glass);
+    border-radius: var(--radius-xl);
+  }
+
+  .features-quick h3 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .features-quick ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 480px) {
+    .features-quick ul { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .features-quick li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .features-quick svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-success);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 480px) {
+    .actions { flex-direction: row; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    flex: 1;
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .btn:focus-visible { outline-offset: 3px; }
+
+  .btn svg { width: 20px; height: 20px; }
+
+  .btn-primary {
+    color: var(--color-white);
+    background: var(--color-accent);
+    border: none;
+    box-shadow: var(--color-shadow-md), var(--color-shadow-glow);
+    cursor: pointer;
+  }
+
+  .btn-primary:not(:disabled):hover {
+    background: var(--color-accent-hover);
+    box-shadow: var(--color-shadow-lg), var(--color-shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-secondary {
+    color: var(--color-text-primary);
+    background: var(--color-bg-glass);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    border: 1px solid var(--color-border-glass);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-bg-glass-strong);
+    border-color: var(--color-border-glass-strong);
+    color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  .meta-info {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-glass);
+  }
+
+  .meta-info dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+  }
+
+  .meta-info dt { color: var(--color-text-tertiary); }
+  .meta-info dd { margin: 0; color: var(--color-text-secondary); font-weight: 500; }
+
+  /* Specs Section */
+  .specs-section {
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--color-border-glass);
+    border-bottom: 1px solid var(--color-border-glass);
+    margin-top: var(--space-12);
+  }
+
+  .section-title {
+    margin: 0 0 var(--space-8);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  @media (min-width: 768px) {
+    .section-title { font-size: var(--text-3xl); }
+  }
+
+  .specs-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .specs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .specs-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .spec-item {
+    padding: var(--space-4);
+    background: var(--color-bg-glass);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    border: 1px solid var(--color-border-glass);
+    border-radius: var(--radius-xl);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .spec-item:hover {
+    background: var(--color-bg-glass-strong);
+    border-color: var(--color-border-glass-strong);
+  }
+
+  .spec-item dt {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-tertiary);
+  }
+
+  .spec-item dd {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  /* Description Section */
+  .description-section {
+    padding: var(--space-12) 0;
+  }
+
+  .description-content {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .description-content h3 {
+    margin: var(--space-8) 0 var(--space-4);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .description-content p { margin: 0 0 var(--space-4); }
+
+  .description-content ul, .description-content ol {
+    margin: 0 0 var(--space-4) var(--space-6);
+    padding-left: var(--space-4);
+  }
+
+  .description-content li { margin-bottom: var(--space-2); }
+
+  .description-content pre {
+    margin: var(--space-4) 0;
+    padding: var(--space-4);
+    background: var(--color-gray-900);
+    color: var(--color-gray-100);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .description-content code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .description-content pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .description-content strong { color: var(--color-text-primary); }
+
+  /* Related Section */
+  .related-section {
+    padding: var(--space-12) 0;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .related-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .related-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .related-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    background: var(--color-bg-glass);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    border: 1px solid var(--color-border-glass);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .related-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--color-shadow-xl);
+    border-color: var(--color-border-glass-strong);
+    background: var(--color-bg-glass-strong);
+  }
+
+  .related-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform var(--duration-slower) var(--ease-out-expo);
+  }
+
+  .related-card:hover img { transform: scale(1.05); }
+
+  .related-info {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .related-category {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-accent);
+  }
+
+  .related-info h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+  }
+
+  .related-price {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .main-image img,
+    .related-card img,
+    .spec-item,
+    .related-card,
+    .product-info h1,
+    .btn,
+    .features-quick li {
+      transition: none !important;
+    }
+
+    .main-image:hover img { transform: none; }
+    .related-card:hover img { transform: none; }
+    .related-card:hover { transform: translateY(-4px); }
+    .btn:hover { transform: translateY(-2px); }
+  }
+</style>

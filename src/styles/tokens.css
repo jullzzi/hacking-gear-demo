@@ -1,0 +1,320 @@
+/* ==========================================================================
+   DESIGN TOKENS — iOS 26 Liquid Glass Design System
+   ========================================================================== */
+
+/* --- Color Primitives --- */
+:root {
+  /* Brand / Accent — iOS Blue */
+  --color-accent: #007AFF;
+  --color-accent-hover: #0056CC;
+  --color-accent-light: rgba(0, 122, 255, 0.15);
+  --color-accent-glow: rgba(0, 122, 255, 0.4);
+
+  /* Semantic Colors */
+  --color-success: #34C759;
+  --color-warning: #FF9F0A;
+  --color-error: #FF3B30;
+  --color-info: #5E5CE6;
+
+  /* Neutral Scale (Light Mode) */
+  --color-white: #FFFFFF;
+  --color-gray-25: #FAFAFA;
+  --color-gray-50: #F2F2F7;
+  --color-gray-100: #E5E5EA;
+  --color-gray-200: #D1D1D6;
+  --color-gray-300: #C7C7CC;
+  --color-gray-400: #AEAEB2;
+  --color-gray-500: #8E8E93;
+  --color-gray-600: #636366;
+  --color-gray-700: #48484A;
+  --color-gray-800: #3A3A3C;
+  --color-gray-900: #1C1C1E;
+  --color-gray-950: #0E0E10;
+  --color-black: #000000;
+
+  /* --- Semantic Color Aliases (Light Mode Default) --- */
+  --color-bg-primary: var(--color-white);
+  --color-bg-secondary: var(--color-gray-50);
+  --color-bg-tertiary: var(--color-gray-100);
+  --color-bg-glass: rgba(255, 255, 255, 0.72);
+  --color-bg-glass-strong: rgba(255, 255, 255, 0.85);
+  --color-bg-glass-subtle: rgba(255, 255, 255, 0.45);
+
+  --color-text-primary: var(--color-gray-950);
+  --color-text-secondary: var(--color-gray-600);
+  --color-text-tertiary: var(--color-gray-400);
+  --color-text-inverse: var(--color-white);
+  --color-text-link: var(--color-accent);
+
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-border-default: rgba(0, 0, 0, 0.1);
+  --color-border-strong: rgba(0, 0, 0, 0.18);
+  --color-border-glass: rgba(255, 255, 255, 0.2);
+  --color-border-glass-strong: rgba(255, 255, 255, 0.35);
+
+  --color-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --color-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --color-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.03);
+  --color-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.04);
+  --color-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.1), 0 12px 24px rgba(0, 0, 0, 0.05);
+  --color-shadow-glass: 0 4px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --color-shadow-glow: 0 0 40px var(--color-accent-glow);
+
+  /* --- Typography --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+
+  /* Fluid Type Scale (clamp-based) */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.1875vw, 0.75rem);       /* 11-12px */
+  --text-sm: clamp(0.8125rem, 0.775rem + 0.1875vw, 0.875rem);      /* 13-14px */
+  --text-base: clamp(0.9375rem, 0.9rem + 0.1875vw, 1rem);           /* 15-16px */
+  --text-lg: clamp(1.0625rem, 1.025rem + 0.1875vw, 1.125rem);       /* 17-18px */
+  --text-xl: clamp(1.25rem, 1.175rem + 0.375vw, 1.375rem);          /* 20-22px */
+  --text-2xl: clamp(1.5rem, 1.375rem + 0.625vw, 1.75rem);           /* 24-28px */
+  --text-3xl: clamp(1.875rem, 1.625rem + 1.25vw, 2.5rem);           /* 30-40px */
+  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 3.75rem);                 /* 40-60px */
+  --text-5xl: clamp(3.5rem, 2.5rem + 5vw, 6rem);                    /* 56-96px */
+  --text-6xl: clamp(4.5rem, 3rem + 7.5vw, 8rem);                    /* 72-128px */
+
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 1.8;
+
+  --tracking-tighter: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.04em;
+
+  /* --- Spacing (4px base unit) --- */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-28: 7rem;     /* 112px */
+  --space-32: 8rem;     /* 128px */
+  --space-36: 9rem;     /* 144px */
+  --space-40: 10rem;    /* 160px */
+  --space-48: 12rem;    /* 192px */
+  --space-56: 14rem;    /* 224px */
+  --space-64: 16rem;    /* 256px */
+
+  /* --- Border Radius --- */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+  --radius-full: 9999px;
+
+  /* --- Glass / Blur --- */
+  --glass-blur-xs: blur(8px);
+  --glass-blur-sm: blur(12px);
+  --glass-blur-md: blur(20px);
+  --glass-blur-lg: blur(30px);
+  --glass-blur-xl: blur(40px);
+  --glass-blur-2xl: blur(60px);
+
+  --glass-saturation: saturate(180%);
+  --glass-saturation-strong: saturate(200%);
+
+  /* --- Transitions & Easing --- */
+  --duration-instant: 50ms;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --duration-slower: 480ms;
+  --duration-slowest: 640ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-circ: cubic-bezier(0.07, 0.88, 0.32, 1.25);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  /* --- Z-Index Scale --- */
+  --z-below: -1;
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-toast: 700;
+  --z-tooltip: 800;
+  --z-max: 9999;
+
+  /* --- Container Widths --- */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+  --container-full: 100%;
+
+  /* --- Breakpoints (for JS/CSS reference) --- */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}
+
+/* ==========================================================================
+   DARK MODE — Semantic Color Overrides
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: var(--color-gray-950);
+    --color-bg-secondary: var(--color-gray-900);
+    --color-bg-tertiary: var(--color-gray-800);
+    --color-bg-glass: rgba(14, 14, 16, 0.72);
+    --color-bg-glass-strong: rgba(14, 14, 16, 0.85);
+    --color-bg-glass-subtle: rgba(14, 14, 16, 0.45);
+
+    --color-text-primary: var(--color-white);
+    --color-text-secondary: var(--color-gray-300);
+    --color-text-tertiary: var(--color-gray-500);
+    --color-text-inverse: var(--color-gray-950);
+    --color-text-link: #60A5FA;
+
+    --color-border-subtle: rgba(255, 255, 255, 0.05);
+    --color-border-default: rgba(255, 255, 255, 0.08);
+    --color-border-strong: rgba(255, 255, 255, 0.14);
+    --color-border-glass: rgba(255, 255, 255, 0.12);
+    --color-border-glass-strong: rgba(255, 255, 255, 0.22);
+
+    --color-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 1px rgba(0, 0, 0, 0.1);
+    --color-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
+    --color-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2);
+    --color-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.35), 0 8px 16px rgba(0, 0, 0, 0.25);
+    --color-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.3);
+    --color-shadow-glass: 0 4px 24px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+    --color-shadow-glow: 0 0 40px rgba(96, 165, 250, 0.4);
+  }
+}
+
+/* Forced dark mode class (for manual toggle) */
+[data-theme="dark"] {
+  --color-bg-primary: var(--color-gray-950);
+  --color-bg-secondary: var(--color-gray-900);
+  --color-bg-tertiary: var(--color-gray-800);
+  --color-bg-glass: rgba(14, 14, 16, 0.72);
+  --color-bg-glass-strong: rgba(14, 14, 16, 0.85);
+  --color-bg-glass-subtle: rgba(14, 14, 16, 0.45);
+  --color-text-primary: var(--color-white);
+  --color-text-secondary: var(--color-gray-300);
+  --color-text-tertiary: var(--color-gray-500);
+  --color-text-inverse: var(--color-gray-950);
+  --color-text-link: #60A5FA;
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+  --color-border-default: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-glass: rgba(255, 255, 255, 0.12);
+  --color-border-glass-strong: rgba(255, 255, 255, 0.22);
+  --color-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 1px rgba(0, 0, 0, 0.1);
+  --color-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --color-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2);
+  --color-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.35), 0 8px 16px rgba(0, 0, 0, 0.25);
+  --color-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.3);
+  --color-shadow-glass: 0 4px 24px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --color-shadow-glow: 0 0 40px rgba(96, 165, 250, 0.4);
+}
+
+[data-theme="light"] {
+  --color-bg-primary: var(--color-white);
+  --color-bg-secondary: var(--color-gray-50);
+  --color-bg-tertiary: var(--color-gray-100);
+  --color-bg-glass: rgba(255, 255, 255, 0.72);
+  --color-bg-glass-strong: rgba(255, 255, 255, 0.85);
+  --color-bg-glass-subtle: rgba(255, 255, 255, 0.45);
+  --color-text-primary: var(--color-gray-950);
+  --color-text-secondary: var(--color-gray-600);
+  --color-text-tertiary: var(--color-gray-400);
+  --color-text-inverse: var(--color-white);
+  --color-text-link: var(--color-accent);
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-border-default: rgba(0, 0, 0, 0.1);
+  --color-border-strong: rgba(0, 0, 0, 0.18);
+  --color-border-glass: rgba(255, 255, 255, 0.2);
+  --color-border-glass-strong: rgba(255, 255, 255, 0.35);
+  --color-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --color-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --color-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.03);
+  --color-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.04);
+  --color-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.1), 0 12px 24px rgba(0, 0, 0, 0.05);
+  --color-shadow-glass: 0 4px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --color-shadow-glow: 0 0 40px var(--color-accent-glow);
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Exceptions for essential animations */
+  .spinner,
+  .progress-ring,
+  [role="progressbar"] {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* ==========================================================================
+   FOCUS VISIBLE — Accessibility
+   ========================================================================== */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   SELECTION STYLES
+   ========================================================================== */
+::selection {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+::-moz-selection {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}

@@ -1,0 +1,13 @@
+# Hacking Gear - Demo ficticia
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hacking-products-demo.vercel.app/sitemap-index.xml
+
+# Disallow admin/private paths (none in this demo)
+# Disallow: /admin/
+# Disallow: /api/
+
+# Crawl-delay for demo
+Crawl-delay: 10

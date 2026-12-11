@@ -1,0 +1,313 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.tsx';
+import ProductGrid from '../components/ProductGrid.tsx';
+import CategoryFilter from '../components/CategoryFilter.tsx';
+import { allProducts, categories } from '../data/products.ts';
+---
+
+<Layout title="Hacking Gear — Herramientas de Cybersecurity" description="Tienda ficticia de productos de hacking y cybersecurity. Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 y más. Experiencia iOS 26 Liquid Glass.">
+  <!-- Hero Section -->
+  <Hero
+    title="Hacking Gear"
+    subtitle="Herramientas reales. Experiencia ficticia."
+    description="Explora una selección curada de hardware y software de cybersecurity. Flipper Zero, WiFi Pineapple, HackRF One, Proxmark3 y más. Una tienda de demostración con estética iOS 26 Liquid Glass."
+    primaryCTA={{ label: 'Ver Productos', href: '#productos' }}
+    secondaryCTA={{ label: 'Saber más', href: '#acerca' }}
+  />
+
+  <!-- Category Filter -->
+  <section class="filter-section" aria-labelledby="filter-heading" id="categorias">
+    <div class="container">
+      <CategoryFilter
+        client:visible
+        categories={categories}
+        activeCategory="Todos"
+        onChange={(cat) => {
+          document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <ProductGrid
+    client:visible
+    products={allProducts}
+    columns={{ mobile: 1, tablet: 2, desktop: 3 }}
+    onQuickView={(product) => {
+      window.location.href = `/product/${product.slug}`;
+    }}
+  />
+
+  <!-- About Section -->
+  <section class="about-section" aria-labelledby="about-heading" id="acerca">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <h2 id="about-heading" class="section-title">Acerca de Hacking Gear</h2>
+          <p class="section-lead">Una demostración de diseño iOS 26 Liquid Glass aplicada a una tienda ficticia de productos de cybersecurity.</p>
+
+          <div class="about-points">
+            <article class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <h3>Productos Reales</h3>
+              <p>Todos los productos mostrados son herramientas reales utilizadas por profesionales de seguridad. Los precios y especificaciones son referenciales.</p>
+            </article>
+
+            <article class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <h3>iOS 26 Liquid Glass</h3>
+              <p>Efectos de vidrio líquido con backdrop-filter, blur dinámico, animaciones 60fps via WAAPI, y transiciones nativas View Transitions API.</p>
+            </article>
+
+            <article class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Accesibilidad Total</h3>
+              <p>WCAG 2.2 AA, focus visible, navegación por teclado, screen readers, reduced-motion, dark mode nativo y semántica HTML5.</p>
+            </article>
+
+            <article class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <h3>Performance First</h3>
+              <p>Astro static output, React islands, CSS Modules, zero-JS por defecto, imágenes optimizadas, Lighthouse > 95.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="about-sidebar">
+          <div class="tech-stack">
+            <h3>Stack Tecnológico</h3>
+            <ul role="list">
+              <li><strong>Framework:</strong> Astro 5.x + React 18</li>
+              <li><strong>Styling:</strong> CSS Modules + CSS Variables</li>
+              <li><strong>Animations:</strong> WAAPI + Scroll-driven + View Transitions</li>
+              <li><strong>Deploy:</strong> Vercel (Edge Network)</li>
+              <li><strong>CI/CD:</strong> GitHub Actions</li>
+              <li><strong>Type Safety:</strong> TypeScript Strict</li>
+            </ul>
+          </div>
+
+          <div class="disclaimer">
+            <h3>⚠️ Aviso Legal</h3>
+            <p><strong>Esta es una página de demostración ficticia.</strong> No es una tienda real. Los productos mostrados son herramientas reales de cybersecurity, pero no se venden aquí. No hay carrito real, no hay procesamiento de pagos, no hay envíos.</p>
+            <p>El propósito es educativo y de demostración de diseño web moderno.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<!-- Inline styles for page-specific sections -->
+<style>
+  .container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .container { padding: 0 var(--space-8); }
+  }
+
+  /* Filter Section */
+  .filter-section {
+    padding: var(--space-8) 0 var(--space-4);
+    position: sticky;
+    top: 80px;
+    z-index: var(--z-sticky);
+    background: linear-gradient(to bottom, var(--color-bg-primary), transparent);
+  }
+
+  @media (min-width: 768px) {
+    .filter-section { padding: var(--space-10) 0 var(--space-6); }
+  }
+
+  /* About Section */
+  .about-section {
+    padding: var(--space-20) 0 var(--space-24);
+  }
+
+  @media (min-width: 768px) {
+    .about-section { padding: var(--space-28) 0 var(--space-32); }
+  }
+
+  .about-grid {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr 340px;
+      align-items: start;
+    }
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tighter);
+    margin: 0 0 var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .section-title { font-size: var(--text-4xl); }
+  }
+
+  .section-lead {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    margin: 0 0 var(--space-10);
+    max-width: 600px;
+  }
+
+  .about-points {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .about-points { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .about-point {
+    padding: var(--space-6);
+    background: var(--color-bg-glass);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    border: 1px solid var(--color-border-glass);
+    border-radius: var(--radius-2xl);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .about-point:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--color-shadow-lg);
+    border-color: var(--color-border-glass-strong);
+    background: var(--color-bg-glass-strong);
+  }
+
+  .about-point-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    border-radius: var(--radius-xl);
+  }
+
+  .about-point-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .about-point h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .about-point p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  /* Sidebar */
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .tech-stack {
+    padding: var(--space-6);
+    background: var(--color-bg-glass);
+    backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-saturation) var(--glass-blur-md);
+    border: 1px solid var(--color-border-glass);
+    border-radius: var(--radius-2xl);
+  }
+
+  .tech-stack h3 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .tech-stack ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .tech-stack li {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .tech-stack strong {
+    color: var(--color-text-primary);
+  }
+
+  .disclaimer {
+    padding: var(--space-6);
+    background: rgba(255, 159, 10, 0.1);
+    border: 1px solid rgba(255, 159, 10, 0.3);
+    border-radius: var(--radius-2xl);
+  }
+
+  .disclaimer h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-warning);
+  }
+
+  .disclaimer p {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .disclaimer p:last-child { margin-bottom: 0; }
+
+  .disclaimer strong { color: var(--color-text-primary); }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .about-point { transition: none; }
+    .about-point:hover { transform: none; }
+  }
+</style>
