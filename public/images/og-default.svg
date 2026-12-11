@@ -3,6 +3,10 @@
   <rect x="100" y="100" width="1000" height="430" rx="24" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
   <text x="600" y="280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="64" font-weight="700" fill="white" text-anchor="middle" letter-spacing="-0.03em">Hacking Gear</text>
   <text x="600" y="360" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="28" fill="rgba(255,255,255,0.6)" text-anchor="middle">Herramientas reales. Experiencia ficticia.</text>
-  <rect x="520" y="420" width="160" height="160" rx="32" fill="#007AFF" opacity="0.2"/>
-  <text x="600" y="520" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="80" fill="#007AFF" text-anchor="middle">🛡️</text>
+  <!-- Shield icon instead of emoji -->
+  <g transform="translate(520, 420)">
+    <rect width="160" height="160" rx="32" fill="#0071E3" opacity="0.15"/>
+    <path d="M80 40L40 60V90C40 120 60 140 80 150C100 140 120 120 120 90V60L80 40Z" fill="none" stroke="#0071E3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 85L80 95L105 70" fill="none" stroke="#0071E3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
