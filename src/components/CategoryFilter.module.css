@@ -102,6 +102,7 @@
   .filter {
     width: 100%;
     padding: var(--space-1);
+    border-radius: var(--radius-xl);
   }
 
   .buttonGroup {
@@ -112,6 +113,9 @@
     margin: calc(var(--space-1) * -1);
     scrollbar-width: none;
     -ms-overflow-style: none;
+    /* Better scroll UX */
+    -webkit-overflow-scrolling: touch;
+    scroll-padding: var(--space-1);
   }
 
   .buttonGroup::-webkit-scrollbar { display: none; }
@@ -120,5 +124,54 @@
     flex-shrink: 0;
     scroll-snap-align: start;
     padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    min-height: 44px; /* Touch target */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .indicator {
+    height: calc(100% - var(--space-1) * 2);
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .filter {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .buttonGroup {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .buttonGroup::-webkit-scrollbar { display: none; }
+}
+
+/* Touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .button {
+    min-height: 48px;
+  }
+
+  .button:active {
+    background: var(--color-bg-tertiary);
+    color: var(--color-accent);
+  }
+
+  .indicator {
+    transition-duration: 150ms;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .indicator {
+    transition: none !important;
   }
 }

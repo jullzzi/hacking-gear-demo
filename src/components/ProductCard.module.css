@@ -375,3 +375,100 @@
   .card:hover .imageOverlay { opacity: 1; }
   .card:hover .quickViewBtn { transform: translateY(0) scale(1); opacity: 1; }
 }
+
+/* --- Touch/Mobile Optimizations --- */
+/* Touch devices: replace hover with active states */
+@media (hover: none) and (pointer: coarse) {
+  .card:hover {
+    transform: none;
+    box-shadow: var(--color-shadow-glass);
+    border-color: var(--color-border-glass);
+    background: var(--color-bg-glass);
+  }
+
+  .card:active {
+    transform: scale(0.98);
+    box-shadow: var(--color-shadow-sm);
+  }
+
+  .imageOverlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .quickViewBtn {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .image:hover { transform: none; }
+  .addToCart:hover { transform: none; }
+  .addToCart:active { transform: scale(0.95); }
+}
+
+/* Fine pointer (mouse): hover effects */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-12px) scale(1.01);
+    box-shadow: var(--color-shadow-xl), var(--color-shadow-glow);
+    border-color: var(--color-border-glass-strong);
+    background: var(--color-bg-glass-strong);
+  }
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 480px) {
+  .card {
+    border-radius: var(--radius-xl);
+  }
+
+  .content {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .name {
+    font-size: var(--text-base);
+  }
+
+  .description {
+    font-size: var(--text-xs);
+    -webkit-line-clamp: 3;
+  }
+
+  .features {
+    gap: var(--space-1);
+  }
+
+  .feature {
+    font-size: var(--text-xs);
+  }
+
+  .priceRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .addToCart {
+    width: 100%;
+    height: 48px;
+    justify-content: center;
+  }
+
+  .quickViewBtn {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 481px) and (max-width: 1023px) {
+  .card {
+    border-radius: var(--radius-2xl);
+  }
+
+  .content {
+    padding: var(--space-5);
+  }
+}

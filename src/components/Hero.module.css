@@ -530,3 +530,197 @@
   .gridOverlay { animation: none; }
   .scrollIndicator { opacity: 0.5; }
 }
+
+/* --- Mobile Optimizations --- */
+/* Small mobile (≤375px) */
+@media (max-width: 375px) {
+  .hero {
+    padding: var(--space-16) var(--space-4) var(--space-12);
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: calc(var(--space-16) + var(--safe-top));
+  }
+
+  .title {
+    font-size: var(--text-4xl);
+    line-height: 1.05;
+  }
+
+  .subtitle {
+    font-size: var(--text-lg);
+  }
+
+  .description {
+    font-size: var(--text-sm);
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-base);
+  }
+
+  .trust {
+    padding-top: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .trustTags {
+    gap: var(--space-1);
+  }
+
+  .trustTag {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .scrollIndicator {
+    margin-top: var(--space-8);
+  }
+
+  .preview {
+    margin-top: var(--space-12);
+    padding: 0 var(--space-4);
+  }
+
+  .previewTrack {
+    padding: var(--space-3) var(--space-2) var(--space-4);
+    margin: 0 calc(var(--space-4) * -1);
+    gap: var(--space-3);
+  }
+
+  .previewCard {
+    width: 120px;
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .previewIcon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .previewName {
+    font-size: 12px;
+  }
+
+  /* Reduce background layers on small screens */
+  .bgLayer1 { width: 300px; height: 300px; top: -100px; right: -100px; opacity: 0.3; }
+  .bgLayer2 { width: 200px; height: 200px; bottom: 5%; left: -50px; opacity: 0.2; }
+  .bgLayer3 { width: 250px; height: 250px; opacity: 0.15; }
+}
+
+/* Mobile (≤480px) */
+@media (min-width: 376px) and (max-width: 480px) {
+  .hero {
+    padding: var(--space-20) var(--space-5) var(--space-14);
+    padding-top: calc(var(--space-20) + var(--safe-top));
+  }
+
+  .title { font-size: var(--text-5xl); }
+  .subtitle { font-size: var(--text-xl); }
+  .description { font-size: var(--text-base); }
+
+  .ctaGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta { width: 100%; justify-content: center; }
+
+  .trustTag { font-size: var(--text-xs); }
+
+  .previewCard { width: 130px; }
+  .previewIcon { width: 52px; height: 52px; }
+}
+
+/* Tablet portrait (≤768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero {
+    padding: var(--space-24) var(--space-6) var(--space-16);
+  }
+
+  .ctaGroup {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .previewCard { width: 150px; }
+}
+
+/* Touch devices: adjust hover states */
+@media (hover: none) and (pointer: coarse) {
+  .scrollIndicator {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .scrollIndicator svg {
+    animation: none;
+  }
+
+  .previewCard:hover {
+    transform: none;
+    box-shadow: var(--color-shadow-glass);
+    border-color: var(--color-border-glass);
+    color: inherit;
+  }
+
+  .previewCard:active {
+    transform: scale(0.98);
+  }
+
+  .trustTag:hover {
+    transform: none;
+    background: var(--color-bg-glass-subtle);
+    border-color: var(--color-border-glass);
+    color: inherit;
+  }
+
+  .ctaPrimary:hover,
+  .ctaSecondary:hover {
+    transform: none;
+  }
+
+  .ctaPrimary:active,
+  .ctaSecondary:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Landscape mobile: adjust hero height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: var(--space-12) var(--space-4) var(--space-8);
+    justify-content: flex-start;
+  }
+
+  .bgLayers,
+  .floaters {
+    display: none; /* Reduce visual noise in landscape */
+  }
+
+  .scrollIndicator {
+    display: none;
+  }
+
+  .preview {
+    margin-top: var(--space-8);
+  }
+}
+
+/* High DPR screens: sharper backgrounds */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .bgLayer {
+    filter: var(--glass-blur-lg);
+  }
+}
